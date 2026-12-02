@@ -1,0 +1,81 @@
+{
+  "application": {
+    "name": "Rekam Medis Elektronik",
+    "version": "1.0.0",
+    "locale": "id-ID"
+  },
+  "notes": [
+    "Contoh dan skema ini tidak berisi data pasien nyata.",
+    "Jangan gunakan JSON statis ini untuk menyimpan data kesehatan produksi."
+  ],
+  "patientFields": [
+    "nomorRM",
+    "nama",
+    "nik",
+    "jenisKelamin",
+    "tanggalLahir",
+    "umur",
+    "statusPernikahan",
+    "agama",
+    "telepon",
+    "email",
+    "pekerjaan",
+    "golonganDarah",
+    "alamat"
+  ],
+  "emergencyContactFields": [
+    "kontakDarurat",
+    "hubungan",
+    "teleponDarurat"
+  ],
+  "examinationFields": [
+    "tanggalKunjungan",
+    "dokter",
+    "tekananDarah",
+    "nadi",
+    "suhu",
+    "beratBadan",
+    "tinggiBadan",
+    "frekuensiNapas",
+    "saturasi",
+    "tingkatKesadaran",
+    "keluhan",
+    "riwayat",
+    "alergi",
+    "diagnosis",
+    "rencana"
+  ],
+  "examplePatient": {
+    "nomorRM": "RM-2026-0001",
+    "nama": "Contoh Pasien",
+    "nik": "",
+    "jenisKelamin": "perempuan",
+    "tanggalLahir": "2000-01-15",
+    "umur": "Dihitung otomatis saat formulir dibuka",
+    "statusPernikahan": "",
+    "agama": "",
+    "telepon": "",
+    "email": "",
+    "pekerjaan": "",
+    "golonganDarah": "",
+    "alamat": "",
+    "kontakDarurat": "",
+    "hubungan": "",
+    "teleponDarurat": "",
+    "tanggalKunjungan": "",
+    "dokter": "",
+    "tekananDarah": "",
+    "nadi": "",
+    "suhu": "",
+    "beratBadan": "",
+    "tinggiBadan": "",
+    "frekuensiNapas": "",
+    "saturasi": "",
+    "tingkatKesadaran": "",
+    "keluhan": "",
+    "riwayat": "",
+    "alergi": "",
+    "diagnosis": "",
+    "rencana": ""
+  }
+}

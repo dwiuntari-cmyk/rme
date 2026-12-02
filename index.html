@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#087ea4">
+  <meta name="description" content="Formulir rekam medis elektronik untuk pendaftaran pasien dan pencatatan pemeriksaan.">
+  <title>Rekam Medis Elektronik</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#atas" aria-label="RME Beranda">
+      <span class="brand-mark">RM</span>
+      <span><strong>RME</strong><small>Rekam Medis Elektronik</small></span>
+    </a>
+    <nav aria-label="Navigasi formulir">
+      <a class="nav-item active" href="#identitas"><span>01</span>Identitas Pasien</a>
+      <a class="nav-item" href="#kontak"><span>02</span>Kontak Darurat</a>
+      <a class="nav-item" href="#pemeriksaan"><span>03</span>Pemeriksaan</a>
+    </nav>
+    <div class="privacy-note">
+      <strong>Privasi data</strong>
+      <p>Demo ini tidak menyimpan atau mengirim data. Jangan masukkan data pasien sungguhan.</p>
+    </div>
+  </aside>
+
+  <main id="atas">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Pendaftaran &amp; pemeriksaan</p>
+        <h1>Rekam Medis Pasien</h1>
+      </div>
+      <div class="top-actions">
+        <span class="status-badge"><i></i>Siap</span>
+        <button type="button" class="secondary-button" id="resetButton">Reset formulir</button>
+      </div>
+    </header>
+
+    <form id="rmeForm">
+      <section class="card" id="identitas">
+        <div class="card-heading">
+          <div><span class="section-number">01</span><h2>Identitas Pasien</h2></div>
+          <p>Kolom bertanda <b>*</b> wajib diisi.</p>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="nomorRM">Nomor rekam medis <b>*</b></label>
+            <input id="nomorRM" name="nomorRM" placeholder="Contoh: RM-2026-0001" required>
+          </div>
+          <div class="field">
+            <label for="nama">Nama lengkap <b>*</b></label>
+            <input id="nama" name="nama" autocomplete="name" placeholder="Nama sesuai identitas" required>
+          </div>
+          <div class="field">
+            <label for="nik">NIK</label>
+            <input id="nik" name="nik" inputmode="numeric" maxlength="16" pattern="[0-9]{16}" title="NIK harus terdiri dari 16 digit angka" placeholder="16 digit">
+            <small>Masukkan tepat 16 digit angka.</small>
+          </div>
+          <div class="field">
+            <label for="jenisKelamin">Jenis kelamin <b>*</b></label>
+            <select id="jenisKelamin" name="jenisKelamin" required>
+              <option value="">Pilih jenis kelamin</option>
+              <option value="perempuan">Perempuan</option>
+              <option value="laki-laki">Laki-laki</option>
+              <option value="lainnya">Lainnya</option>
+              <option value="tidak-diketahui">Tidak diketahui</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="tanggalLahir">Tanggal lahir <b>*</b></label>
+            <input id="tanggalLahir" name="tanggalLahir" type="date" required>
+          </div>
+          <div class="field">
+            <label for="umur">Umur</label>
+            <input id="umur" name="umur" readonly placeholder="Terisi otomatis" aria-live="polite">
+            <small>Dihitung otomatis dari tanggal lahir.</small>
+          </div>
+          <div class="field">
+            <label for="statusPernikahan">Status pernikahan</label>
+            <select id="statusPernikahan" name="statusPernikahan">
+              <option value="">Pilih status</option>
+              <option value="belum-menikah">Belum menikah</option>
+              <option value="menikah">Menikah</option>
+              <option value="cerai-hidup">Cerai hidup</option>
+              <option value="cerai-mati">Cerai mati</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="agama">Agama</label>
+            <select id="agama" name="agama">
+              <option value="">Pilih agama</option>
+              <option>Islam</option><option>Kristen</option><option>Katolik</option>
+              <option>Hindu</option><option>Buddha</option><option>Khonghucu</option><option>Lainnya</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="telepon">Nomor telepon</label>
+            <input id="telepon" name="telepon" type="tel" autocomplete="tel" placeholder="Contoh: 0812xxxx">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com">
+          </div>
+          <div class="field">
+            <label for="pekerjaan">Pekerjaan</label>
+            <input id="pekerjaan" name="pekerjaan" placeholder="Pekerjaan pasien">
+          </div>
+          <div class="field">
+            <label for="golonganDarah">Golongan darah</label>
+            <select id="golonganDarah" name="golonganDarah">
+              <option value="">Belum diketahui</option>
+              <option value="A+">A+</option><option value="A-">A-</option>
+              <option value="B+">B+</option><option value="B-">B-</option>
+              <option value="AB+">AB+</option><option value="AB-">AB-</option>
+              <option value="O+">O+</option><option value="O-">O-</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="alamat">Alamat lengkap</label>
+            <textarea id="alamat" name="alamat" autocomplete="street-address" rows="3" placeholder="Jalan, RT/RW, kelurahan, kecamatan, kota, kode pos"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="kontak">
+        <div class="card-heading">
+          <div><span class="section-number">02</span><h2>Kontak Darurat</h2></div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="kontakDarurat">Nama kontak darurat</label>
+            <input id="kontakDarurat" name="kontakDarurat" placeholder="Nama lengkap">
+          </div>
+          <div class="field">
+            <label for="hubungan">Hubungan dengan pasien</label>
+            <input id="hubungan" name="hubungan" placeholder="Contoh: pasangan atau orang tua">
+          </div>
+          <div class="field">
+            <label for="teleponDarurat">Nomor telepon kontak darurat</label>
+            <input id="teleponDarurat" name="teleponDarurat" type="tel" placeholder="Nomor yang dapat dihubungi">
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="pemeriksaan">
+        <div class="card-heading">
+          <div><span class="section-number">03</span><h2>Pemeriksaan</h2></div>
+          <p>Data pemeriksaan dan anamnesis kunjungan.</p>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="tanggalKunjungan">Tanggal dan waktu kunjungan <b>*</b></label>
+            <input id="tanggalKunjungan" name="tanggalKunjungan" type="datetime-local" required>
+          </div>
+          <div class="field">
+            <label for="dokter">Dokter / tenaga kesehatan</label>
+            <input id="dokter" name="dokter" placeholder="Nama pemeriksa">
+          </div>
+          <div class="field"><label for="tekananDarah">Tekanan darah (mmHg)</label><input id="tekananDarah" name="tekananDarah" placeholder="Contoh: 120/80"></div>
+          <div class="field"><label for="nadi">Nadi (kali/menit)</label><input id="nadi" name="nadi" type="number" min="0" placeholder="Contoh: 80"></div>
+          <div class="field"><label for="suhu">Suhu tubuh (°C)</label><input id="suhu" name="suhu" type="number" min="25" max="45" step="0.1" placeholder="Contoh: 36.5"></div>
+          <div class="field"><label for="beratBadan">Berat badan (kg)</label><input id="beratBadan" name="beratBadan" type="number" min="0" step="0.1" placeholder="Contoh: 65"></div>
+          <div class="field"><label for="tinggiBadan">Tinggi badan (cm)</label><input id="tinggiBadan" name="tinggiBadan" type="number" min="0" step="0.1" placeholder="Contoh: 165"></div>
+          <div class="field"><label for="frekuensiNapas">Frekuensi napas (kali/menit)</label><input id="frekuensiNapas" name="frekuensiNapas" type="number" min="0" placeholder="Contoh: 20"></div>
+          <div class="field"><label for="saturasi">Saturasi oksigen (%)</label><input id="saturasi" name="saturasi" type="number" min="0" max="100" placeholder="Contoh: 98"></div>
+          <div class="field">
+            <label for="tingkatKesadaran">Tingkat kesadaran</label>
+            <select id="tingkatKesadaran" name="tingkatKesadaran">
+              <option value="">Pilih</option><option>Compos mentis</option><option>Somnolen</option><option>Sopor</option><option>Koma</option>
+            </select>
+          </div>
+          <div class="field full"><label for="keluhan">Keluhan utama</label><textarea id="keluhan" name="keluhan" rows="3" placeholder="Keluhan yang disampaikan pasien"></textarea></div>
+          <div class="field full"><label for="riwayat">Riwayat penyakit</label><textarea id="riwayat" name="riwayat" rows="3" placeholder="Riwayat penyakit, pengobatan, dan operasi sebelumnya"></textarea></div>
+          <div class="field full"><label for="alergi">Alergi</label><textarea id="alergi" name="alergi" rows="3" placeholder="Alergi obat, makanan, atau bahan lain; tulis 'tidak diketahui' bila belum dikonfirmasi"></textarea></div>
+          <div class="field full"><label for="diagnosis">Diagnosis</label><textarea id="diagnosis" name="diagnosis" rows="3" placeholder="Diagnosis kerja atau diagnosis definitif"></textarea></div>
+          <div class="field full"><label for="rencana">Rencana terapi dan tindak lanjut</label><textarea id="rencana" name="rencana" rows="3" placeholder="Obat, tindakan, jadwal kontrol, atau rujukan"></textarea></div>
+        </div>
+      </section>
+
+      <div class="form-actions">
+        <p id="status" role="status" aria-live="polite"></p>
+        <button type="submit" class="primary-button">Periksa kelengkapan data</button>
+      </div>
+    </form>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
