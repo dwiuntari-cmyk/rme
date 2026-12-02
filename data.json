@@ -1,81 +1,44 @@
 {
   "application": {
     "name": "Rekam Medis Elektronik",
-    "version": "1.0.0",
-    "locale": "id-ID"
+    "version": "1.1.0",
+    "locale": "id-ID",
+    "mode": "prototype-session-only"
   },
-  "notes": [
-    "Contoh dan skema ini tidak berisi data pasien nyata.",
-    "Jangan gunakan JSON statis ini untuk menyimpan data kesehatan produksi."
-  ],
+  "views": ["dashboard", "pemeriksaan", "pasien", "laporan"],
+  "dashboardMetrics": ["totalPasienSesi", "jumlahKunjunganSesi", "jumlahLaporanSesi"],
   "patientFields": [
-    "nomorRM",
-    "nama",
-    "nik",
-    "jenisKelamin",
-    "tanggalLahir",
-    "umur",
-    "statusPernikahan",
-    "agama",
-    "telepon",
-    "email",
-    "pekerjaan",
-    "golonganDarah",
-    "alamat"
+    "nomorRM", "nama", "nik", "jenisKelamin", "tanggalLahir", "umur", "telepon", "alamat"
   ],
-  "emergencyContactFields": [
-    "kontakDarurat",
-    "hubungan",
-    "teleponDarurat"
+  "visitFields": [
+    "tanggalKunjungan", "petugas", "unitLayanan", "jenisKunjungan", "keluhanUtama",
+    "riwayatSekarang", "riwayatDahulu", "riwayatKeluarga", "alergi", "obatRutin",
+    "tekananDarah", "nadi", "suhu", "frekuensiNapas", "saturasi", "beratBadan",
+    "tinggiBadan", "imt", "kesadaran", "pemeriksaanFisik", "diagnosisUtama",
+    "kodeDiagnosis", "diagnosisSekunder", "rencanaTerapi", "resep", "rencanaKontrol",
+    "rujukan", "catatanTambahan"
   ],
-  "examinationFields": [
-    "tanggalKunjungan",
-    "dokter",
-    "tekananDarah",
-    "nadi",
-    "suhu",
-    "beratBadan",
-    "tinggiBadan",
-    "frekuensiNapas",
-    "saturasi",
-    "tingkatKesadaran",
-    "keluhan",
-    "riwayat",
-    "alergi",
-    "diagnosis",
-    "rencana"
-  ],
+  "computedFields": {
+    "umur": "Dihitung dari tanggalLahir pada tanggal saat formulir dibuka.",
+    "imt": "beratBadan / (tinggiBadan dalam meter * tinggiBadan dalam meter)"
+  },
+  "reports": {
+    "filters": ["query", "dateFrom", "dateTo"],
+    "actions": ["print", "csv-export"],
+    "note": "Laporan dibuat dari catatan pemeriksaan yang ada di memori halaman saat ini."
+  },
+  "privacy": {
+    "persistence": false,
+    "warning": "Prototipe ini tidak menyimpan data setelah halaman dimuat ulang. Jangan gunakan dengan data kesehatan nyata."
+  },
   "examplePatient": {
-    "nomorRM": "RM-2026-0001",
-    "nama": "Contoh Pasien",
+    "nomorRM": "RM-CONTOH-0001",
+    "nama": "Data Contoh",
     "nik": "",
-    "jenisKelamin": "perempuan",
+    "jenisKelamin": "tidak-diketahui",
     "tanggalLahir": "2000-01-15",
-    "umur": "Dihitung otomatis saat formulir dibuka",
-    "statusPernikahan": "",
-    "agama": "",
+    "umur": "Dihitung otomatis",
     "telepon": "",
-    "email": "",
-    "pekerjaan": "",
-    "golonganDarah": "",
-    "alamat": "",
-    "kontakDarurat": "",
-    "hubungan": "",
-    "teleponDarurat": "",
-    "tanggalKunjungan": "",
-    "dokter": "",
-    "tekananDarah": "",
-    "nadi": "",
-    "suhu": "",
-    "beratBadan": "",
-    "tinggiBadan": "",
-    "frekuensiNapas": "",
-    "saturasi": "",
-    "tingkatKesadaran": "",
-    "keluhan": "",
-    "riwayat": "",
-    "alergi": "",
-    "diagnosis": "",
-    "rencana": ""
+    "alamat": ""
   }
 }
